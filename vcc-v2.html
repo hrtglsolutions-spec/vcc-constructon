@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCC – Vina Construction Cloud | Hệ sinh thái chuyển đổi số ngành xây dựng</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#0a5c28;--g2:#0d7a36;--g3:#16a34a;--g4:#22c55e;--glime:#7ed957;
+  --red:#e53935;--yellow:#ffc107;--blue:#1e88e5;--orange:#f57c00;
+  --text:#111827;--gray:#6b7280;--lightgray:#f3f4f6;--border:#e5e7eb;
+  --white:#fff;--bg:#f0fdf4;
+  --r:16px;--shadow:0 2px 16px rgba(0,0,0,.08);--shadow2:0 8px 32px rgba(0,0,0,.13);
+  --font:'Segoe UI',Arial,Helvetica,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  background:var(--red);
+  color:#fff;text-align:center;padding:9px 16px;
+  font-size:13px;font-weight:700;letter-spacing:.3px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.topbar-star{color:var(--yellow);font-size:16px}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;top:0;z-index:999;
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:0 40px;box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.hdr{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{display:flex;align-items:center;justify-content:center}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1.15}
+.logo-vcc{font-size:26px;font-weight:900;color:var(--g1);letter-spacing:-1px}
+.logo-sub{font-size:10px;color:var(--gray);font-weight:600;letter-spacing:.4px}
+.logo-divider{width:1px;height:36px;background:var(--border);margin:0 4px}
+nav{display:flex;align-items:center;gap:4px}
+nav a{font-size:14px;font-weight:500;color:var(--text);padding:7px 14px;border-radius:8px;transition:.2s;white-space:nowrap}
+nav a:hover{background:var(--bg);color:var(--g3)}
+nav .has-arrow::after{content:' ▾';font-size:10px;color:var(--gray)}
+.btn-demo{background:var(--g3);color:#fff;padding:10px 22px;border-radius:10px;font-weight:700;font-size:14px;white-space:nowrap;transition:.2s;border:none;cursor:pointer}
+.btn-demo:hover{background:var(--g1);transform:translateY(-1px);box-shadow:0 4px 16px rgba(22,163,74,.4)}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 50%,#f0fdf4 100%);
+  padding:70px 40px 60px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;right:-100px;top:-100px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(22,163,74,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero-left{}
+.hero-h1{font-size:clamp(28px,3.5vw,48px);font-weight:900;color:var(--g1);line-height:1.1;margin-bottom:20px;letter-spacing:-1.5px}
+.hero-desc{font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:20px;max-width:480px}
+.hero-desc strong{color:var(--text);font-weight:700}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.hbadge{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border);border-radius:100px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--text);box-shadow:var(--shadow)}
+.hbadge-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.hbadge-icon.red{background:#fef2f2}
+.hbadge-icon.green{background:var(--bg)}
+.hbadge-icon.blue{background:#eff6ff}
+.hbadge-icon.orange{background:#fff7ed}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-main{background:var(--g3);color:#fff;padding:14px 28px;border-radius:12px;font-weight:800;font-size:15px;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{background:var(--g1);transform:translateY(-2px);box-shadow:0 6px 24px rgba(22,163,74,.4)}
+.btn-sec{background:#fff;color:var(--g1);padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;border:2px solid var(--g3);transition:.2s;display:inline-block}
+.btn-sec:hover{background:var(--bg);transform:translateY(-2px)}
+
+/* ===== HERO ECOSYSTEM (right) ===== */
+.hero-right{display:flex;justify-content:center;align-items:center;position:relative}
+.eco-wrap{position:relative;width:100%;max-width:500px;aspect-ratio:1/1}
+.eco-svg{width:100%;height:100%}
+
+/* ===== SECTION COMMON ===== */
+section{padding:72px 40px}
+.sec-inner{max-width:1280px;margin:0 auto}
+.sec-label{display:inline-block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:4px 14px;border-radius:100px;margin-bottom:12px}
+.sec-label.green{background:var(--bg);color:var(--g3)}
+.sec-label.red{background:#fef2f2;color:var(--red)}
+.sec-label.blue{background:#eff6ff;color:var(--blue)}
+.sec-title{font-size:clamp(22px,2.8vw,36px);font-weight:900;color:var(--text);line-height:1.18;margin-bottom:14px;letter-spacing:-.5px}
+.sec-title .hl{color:var(--red)}
+.sec-title .hlg{color:var(--g3)}
+.sec-sub{font-size:15px;color:var(--gray);max-width:680px;line-height:1.7;margin-bottom:48px}
+.text-center{text-align:center}
+.mx-auto{margin-left:auto;margin-right:auto}
+
+/* ===== VIETNAM PRIDE SECTION ===== */
+.vn-section{
+  background:#fff;
+  position:relative;overflow:hidden;
+}
+.vn-section::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:320px;
+  background:linear-gradient(to bottom,#da251d,#da251d 33%,#fff 33%,#fff 67%,#da251d 67%);
+  opacity:.03;pointer-events:none;
+}
+.vn-title-wrap{text-align:center;margin-bottom:40px}
+.vn-title-wrap .vn-hl{color:var(--red);font-weight:900}
+.vn-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.vn-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px 20px;transition:.25s;text-align:center}
+.vn-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:var(--g4)}
+.vn-icon{font-size:32px;margin-bottom:12px;display:block}
+.vn-card h3{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px}
+.vn-card p{font-size:13px;color:var(--gray);line-height:1.6}
+
+/* ===== LIFECYCLE TIMELINE ===== */
+.lifecycle{background:#fff;padding-bottom:0}
+.lifecycle-title{text-align:center;margin-bottom:40px}
+/* Timeline steps row */
+.lc-steps{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  margin-bottom:16px;flex-wrap:nowrap;
+}
+.lc-step{
+  display:flex;align-items:center;gap:0;
+}
+.lc-step-box{
+  background:#fff;border:2px solid var(--g3);border-radius:100px;
+  padding:10px 20px;display:flex;align-items:center;gap:8px;white-space:nowrap;
+  font-size:13px;font-weight:700;color:var(--g1);position:relative;z-index:1;
+  min-width:140px;justify-content:center;transition:.2s;cursor:default;
+}
+.lc-step-box:hover{background:var(--g3);color:#fff;transform:translateY(-2px);box-shadow:0 4px 16px rgba(22,163,74,.3)}
+.lc-step-num{
+  width:24px;height:24px;background:var(--g3);color:#fff;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;flex-shrink:0;
+}
+.lc-step-box:hover .lc-step-num{background:#fff;color:var(--g3)}
+.lc-arrow{
+  width:40px;height:3px;background:linear-gradient(90deg,var(--g3),var(--glime));
+  position:relative;flex-shrink:0;
+}
+.lc-arrow::after{
+  content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);
+  border:6px solid transparent;border-left:8px solid var(--glime);
+}
+
+/* VinaCDE backbone bar */
+.cde-bar{
+  background:linear-gradient(90deg,var(--g1) 0%,var(--g2) 50%,var(--g1) 100%);
+  border-radius:14px;padding:14px 28px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-bottom:24px;position:relative;overflow:hidden;
+}
+.cde-bar::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,255,255,.04) 40px,rgba(255,255,255,.04) 41px);
+}
+.cde-bar-icon{font-size:20px;position:relative}
+.cde-bar-text{font-size:14px;font-weight:800;color:#fff;position:relative}
+.cde-bar-text span{color:var(--glime)}
+.cde-bar-sub{font-size:11px;color:rgba(255,255,255,.65);position:relative}
+
+/* Products under timeline */
+.lc-products{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
+  margin-top:24px;
+}
+.lc-col{display:flex;flex-direction:column;gap:12px}
+.lc-prod-card{
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  padding:14px 14px;transition:.2s;
+}
+.lc-prod-card:hover{border-color:var(--g3);box-shadow:var(--shadow);transform:translateY(-2px)}
+.lc-prod-name{font-size:13px;font-weight:800;color:var(--g1);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.lc-prod-name .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.lc-prod-desc{font-size:11.5px;color:var(--gray);line-height:1.5}
+.lc-caption{
+  text-align:center;margin-top:28px;
+  background:var(--bg);border:1px solid rgba(22,163,74,.2);border-radius:100px;
+  padding:12px 28px;display:inline-block;font-size:14px;font-weight:700;color:var(--g1);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+
+/* ===== PRODUCT GRID ===== */
+.products-section{background:var(--lightgray)}
+.products-section .sec-title{text-align:center}
+.prod-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:20px;
+}
+.prod-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 18px;transition:.25s;position:relative;overflow:hidden;
+}
+.prod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.prod-card.cde::before{background:linear-gradient(90deg,var(--g1),var(--g4))}
+.prod-card.design::before{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+.prod-card.tender::before{background:linear-gradient(90deg,var(--yellow),#fbbf24)}
+.prod-card.construct::before{background:linear-gradient(90deg,var(--orange),#fb923c)}
+.prod-card.ops::before{background:linear-gradient(90deg,var(--g3),var(--glime))}
+.prod-card:hover{transform:translateY(-5px);box-shadow:var(--shadow2)}
+.prod-card-icon{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:12px;
+}
+.prod-card-icon.cde-i{background:linear-gradient(135deg,var(--bg),#bbf7d0)}
+.prod-card-icon.design-i{background:#eff6ff}
+.prod-card-icon.tender-i{background:#fffbeb}
+.prod-card-icon.construct-i{background:#fff7ed}
+.prod-card-icon.ops-i{background:var(--bg)}
+.prod-badge{
+  position:absolute;top:12px;right:12px;
+  font-size:9px;font-weight:800;padding:3px 8px;border-radius:100px;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.prod-badge.cde-b{background:var(--g1);color:#fff}
+.prod-badge.design-b{background:#dbeafe;color:var(--blue)}
+.prod-badge.tender-b{background:#fef3c7;color:#92400e}
+.prod-badge.construct-b{background:#ffedd5;color:#9a3412}
+.prod-badge.ops-b{background:var(--bg);color:var(--g1)}
+.prod-name{font-size:15px;font-weight:900;color:var(--text);margin-bottom:6px}
+.prod-desc{font-size:12.5px;color:var(--gray);line-height:1.55}
+
+/* ===== WHY VCC ===== */
+.why-section{background:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.why-card{
+  border-radius:var(--r);padding:28px 22px;transition:.25s;
+  position:relative;overflow:hidden;
+}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.why-card.c1{background:linear-gradient(135deg,#eff6ff,#dbeafe)}
+.why-card.c2{background:linear-gradient(135deg,#f0fdf4,#dcfce7)}
+.why-card.c3{background:linear-gradient(135deg,#fff7ed,#ffedd5)}
+.why-card.c4{background:linear-gradient(135deg,#f5f3ff,#ede9fe)}
+.why-icon{font-size:36px;margin-bottom:14px;display:block}
+.why-card h3{font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px}
+.why-card p{font-size:13px;color:var(--gray);line-height:1.6}
+
+/* ===== FINAL CTA ===== */
+.final-cta{
+  background:linear-gradient(135deg,var(--g1) 0%,#0d7a36 50%,var(--g3) 100%);
+  color:#fff;padding:80px 40px;position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;position:relative;z-index:1}
+.cta-text h2{font-size:clamp(22px,3vw,40px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:14px;letter-spacing:-.5px}
+.cta-text p{font-size:15px;color:rgba(255,255,255,.75);line-height:1.7;max-width:580px}
+.cta-right{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.btn-cta1{background:#fff;color:var(--g1);padding:14px 28px;border-radius:12px;font-weight:800;font-size:15px;white-space:nowrap;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-cta1:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.btn-cta2{background:transparent;color:#fff;padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;border:2px solid rgba(255,255,255,.5);white-space:nowrap;transition:.2s;display:inline-block}
+.btn-cta2:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.cta-badge{
+  width:120px;height:120px;background:var(--red);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;box-shadow:0 8px 32px rgba(229,57,53,.5);flex-shrink:0;
+}
+.cta-badge span:first-child{font-size:28px;line-height:1}
+.cta-badge span:last-child{font-size:9px;font-weight:800;color:#fff;letter-spacing:.8px;text-transform:uppercase;margin-top:4px}
+
+/* ===== FOOTER ===== */
+footer{background:#0f172a;color:rgba(255,255,255,.55);padding:48px 40px 24px}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.footer-brand{}
+.footer-logo-vcc{font-size:26px;font-weight:900;color:var(--glime);letter-spacing:-1px}
+.footer-logo-sub{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.5px;display:block;margin-bottom:14px}
+.footer-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.45);margin-bottom:16px}
+.footer-socials{display:flex;gap:10px}
+.soc{width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;transition:.2s}
+.soc:hover{background:var(--g3)}
+.footer-col h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.7);margin-bottom:16px}
+.footer-col p,.footer-col a{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.45);line-height:2;transition:.2s}
+.footer-col a:hover{color:var(--glime)}
+.footer-bottom{max-width:1280px;margin:32px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.25);flex-wrap:wrap;gap:8px}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
+.reveal.up{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .lc-products{grid-template-columns:repeat(3,1fr)}
+  .vn-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-inner{grid-template-columns:1fr}
+  .cta-right{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+  .cta-badge{display:none}
+  nav{display:none}
+  .lc-steps{flex-wrap:wrap;gap:8px}
+  .lc-arrow{display:none}
+  .lc-products{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  section{padding:52px 20px}
+  header{padding:0 20px}
+  .hero{padding:50px 20px}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr}
+  .vn-cards{grid-template-columns:1fr}
+  .lc-products{grid-template-columns:1fr}
+  .final-cta{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="topbar-star">★</span>
+  HỆ SINH THÁI CHUYỂN ĐỔI SỐ NGÀNH XÂY DỰNG – TỰ HÀO VIỆT NAM
+  <span class="topbar-star">★</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <a href="#" class="logo">
+      <!-- Logo VCC SVG -->
+      <div class="logo-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="9" fill="#0a5c28"/>
+          <path d="M20 7 L33 14 L33 21 L20 28 L7 21 L7 14 Z" fill="#16a34a"/>
+          <path d="M20 7 L33 14 L20 21 L7 14 Z" fill="#7ed957" opacity=".85"/>
+          <path d="M20 21 L7 14 L7 21 L20 28 Z" fill="#0d7a36"/>
+          <path d="M20 21 L33 14 L33 21 L20 28 Z" fill="#0a5c28"/>
+          <circle cx="33" cy="9" r="5" fill="#e53935"/>
+          <text x="33" y="11.5" text-anchor="middle" fill="#ffc107" font-size="7" font-weight="900" font-family="Arial">★</text>
+        </svg>
+      </div>
+      <div class="logo-divider"></div>
+      <div class="logo-text-wrap">
+        <span class="logo-vcc">VCC</span>
+        <span class="logo-sub">Vina Construction Cloud</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#solutions" class="has-arrow">Giải pháp</a>
+      <a href="#ecosystem">Hệ sinh thái</a>
+      <a href="#applications">Ứng dụng</a>
+      <a href="#benefits">Lợi ích</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <a href="#contact" class="btn-demo">Đăng ký demo</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="overview">
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <h1 class="hero-h1">GIẢI PHÁP TOÀN DIỆN<br>CHUYỂN ĐỔI SỐ<br>NGÀNH XÂY DỰNG</h1>
+      <p class="hero-desc">
+        <strong>VCC – Vina Construction Cloud</strong> kết nối dữ liệu, thiết kế, thi công và vận hành trên một hệ sinh thái thống nhất.<br><br>
+        Từ bóc tách khối lượng, thiết kế 2D/BIM, quản lý thi công, tài chính dự án, nghiệm thu đến vận hành tài sản — tất cả được kết nối trên nền tảng số Make in Vietnam.
+      </p>
+      <div class="hero-badges">
+        <div class="hbadge">
+          <div class="hbadge-icon red">🇻🇳</div>
+          <span>Make in Vietnam</span>
+        </div>
+        <div class="hbadge">
+          <div class="hbadge-icon green">🤝</div>
+          <span>Phù hợp doanh nghiệp xây dựng Việt</span>
+        </div>
+        <div class="hbadge">
+          <div class="hbadge-icon blue">💾</div>
+          <span>Dữ liệu tập trung</span>
+        </div>
+        <div class="hbadge">
+          <div class="hbadge-icon orange">🔗</div>
+          <span>Kết nối toàn bộ vòng đời dự án</span>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#ecosystem" class="btn-main">Khám phá hệ sinh thái →</a>
+        <a href="#contact" class="btn-sec">Yêu cầu tư vấn</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Ecosystem Hub-Spoke -->
+    <div class="hero-right">
+      <div class="eco-wrap">
+        <svg class="eco-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#16a34a" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#16a34a" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="shadow">
+              <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity=".15"/>
+            </filter>
+          </defs>
+
+          <!-- BG glow -->
+          <circle cx="260" cy="260" r="220" fill="url(#glow)"/>
+
+          <!-- ====== LINES from center ====== -->
+          <!-- VinaQ top-left -->
+          <line x1="260" y1="260" x2="112" y2="110" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- VinaCAD top-right -->
+          <line x1="260" y1="260" x2="400" y2="108" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- VinaBIM right -->
+          <line x1="260" y1="260" x2="455" y2="230" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- VinaBuild right-bottom -->
+          <line x1="260" y1="260" x2="445" y2="360" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- VinnF bottom-right -->
+          <line x1="260" y1="260" x2="370" y2="430" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- TakaCAD bottom -->
+          <line x1="260" y1="260" x2="215" y2="435" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- Inspection Cloud bottom-left -->
+          <line x1="260" y1="260" x2="105" y2="375" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- VinaDesign left -->
+          <line x1="260" y1="260" x2="68" y2="245" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+          <!-- VinaS top -->
+          <line x1="260" y1="260" x2="258" y2="60" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,5" opacity=".6"/>
+
+          <!-- ====== CENTER: VinaCDE ====== -->
+          <circle cx="260" cy="260" r="72" fill="#0a5c28" filter="url(#shadow)"/>
+          <circle cx="260" cy="260" r="60" fill="#0d7a36"/>
+          <circle cx="260" cy="260" r="52" fill="#16a34a" opacity=".25"/>
+          <!-- Star icon -->
+          <text x="260" y="248" text-anchor="middle" fill="#7ed957" font-size="22" font-family="Arial">✦</text>
+          <text x="260" y="268" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="900" font-family="Arial">VinaCDE</text>
+          <text x="260" y="283" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9" font-family="Arial">NỀN TẢNG CDE TRUNG TÂM</text>
+
+          <!-- ====== NODES ====== -->
+          <!-- VinaS – top -->
+          <g transform="translate(258,60)">
+            <circle r="36" fill="#0d7a36" filter="url(#shadow)"/>
+            <text x="0" y="-8" text-anchor="middle" fill="#7ed957" font-size="18">🏢</text>
+            <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">VinaS</text>
+            <text x="0" y="21" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="8">Quản lý tài sản</text>
+            <text x="0" y="31" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="8">&amp; vận hành</text>
+          </g>
+
+          <!-- VinaQ – top-left -->
+          <g transform="translate(112,110)">
+            <circle r="40" fill="#f57c00" filter="url(#shadow)"/>
+            <text x="0" y="-10" text-anchor="middle" fill="#fff" font-size="18">📐</text>
+            <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">VinaQ</text>
+            <text x="0" y="21" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">Bóc tách bê tông</text>
+            <text x="0" y="31" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">và cốp pha</text>
+          </g>
+
+          <!-- VinaCAD – top-right -->
+          <g transform="translate(400,108)">
+            <circle r="40" fill="#1e88e5" filter="url(#shadow)"/>
+            <text x="0" y="-10" text-anchor="middle" fill="#fff" font-size="18">✏️</text>
+            <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">VinaCAD</text>
+            <text x="0" y="21" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">Thiết kế</text>
+            <text x="0" y="31" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">CAD 2D</text>
+          </g>
+
+          <!-- VinaBIM – right -->
+          <g transform="translate(455,230)">
+            <circle r="38" fill="#1e88e5" filter="url(#shadow)"/>
+            <text x="0" y="-8" text-anchor="middle" fill="#fff" font-size="18">🏗️</text>
+            <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">VinaBIM</text>
+            <text x="0" y="21" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">Xem &amp; phối</text>
+            <text x="0" y="31" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">hợp BIM</text>
+          </g>
+
+          <!-- VinaBuild – right-bottom -->
+          <g transform="translate(445,360)">
+            <circle r="38" fill="#1e88e5" filter="url(#shadow)"/>
+            <text x="0" y="-8" text-anchor="middle" fill="#fff" font-size="18">🔨</text>
+            <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">VinaBuild</text>
+            <text x="0" y="21" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">Quản lý</text>
+            <text x="0" y="31" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">thi công</text>
+          </g>
+
+          <!-- VinnF – bottom-right -->
+          <g transform="translate(370,430)">
+            <circle r="38" fill="#0d7a36" filter="url(#shadow)"/>
+            <text x="0" y="-8" text-anchor="middle" fill="#7ed957" font-size="18">💰</text>
+            <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">VinnF</text>
+            <text x="0" y="21" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">Tài chính</text>
+            <text x="0" y="31" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">dự án</text>
+          </g>
+
+          <!-- TakaCAD – bottom -->
+          <g transform="translate(215,435)">
+            <circle r="36" fill="#7c3aed" filter="url(#shadow)"/>
+            <text x="0" y="-8" text-anchor="middle" fill="#fff" font-size="18">⚙️</text>
+            <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">TakaCAD</text>
+            <text x="0" y="21" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">Chi tiết thép</text>
+          </g>
+
+          <!-- Inspection Cloud – bottom-left -->
+          <g transform="translate(105,375)">
+            <circle r="40" fill="#f57c00" filter="url(#shadow)"/>
+            <text x="0" y="-10" text-anchor="middle" fill="#fff" font-size="16">🔍</text>
+            <text x="0" y="7" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">Inspection</text>
+            <text x="0" y="19" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">Cloud</text>
+            <text x="0" y="32" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="8">Nghiệm thu, so.</text>
+            <text x="0" y="42" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="8">Point Cloud</text>
+          </g>
+
+          <!-- VinaDesign – left -->
+          <g transform="translate(68,245)">
+            <circle r="38" fill="#ec4899" filter="url(#shadow)"/>
+            <text x="0" y="-8" text-anchor="middle" fill="#fff" font-size="18">🛋️</text>
+            <text x="0" y="9" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">VinaDesign</text>
+            <text x="0" y="22" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="8">Thiết kế nội thất</text>
+          </g>
+
+          <!-- Animated dots on lines -->
+          <circle id="d1" r="4" fill="#7ed957" opacity=".9"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+          <circle id="d2" r="4" fill="#7ed957" opacity=".9"><animateMotion dur="3.5s" repeatCount="indefinite" begin=".5s"><mpath href="#p2"/></animateMotion></circle>
+          <circle id="d3" r="4" fill="#7ed957" opacity=".9"><animateMotion dur="4s" repeatCount="indefinite" begin="1s"><mpath href="#p3"/></animateMotion></circle>
+
+          <defs>
+            <path id="p1" d="M260,260 L112,110"/>
+            <path id="p2" d="M260,260 L455,230"/>
+            <path id="p3" d="M260,260 L105,375"/>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TỰ HÀO VIỆT NAM -->
+<section class="vn-section" id="vietnam">
+  <div class="sec-inner">
+    <div class="vn-title-wrap reveal">
+      <h2 class="sec-title"><span class="vn-hl">TỰ HÀO VIỆT NAM</span> – Xây dựng hệ sinh thái số cho ngành xây dựng Việt</h2>
+    </div>
+    <div class="vn-cards">
+      <div class="vn-card reveal reveal-delay-1">
+        <span class="vn-icon">🇻🇳</span>
+        <h3>Make in Vietnam</h3>
+        <p>Phát triển bởi đội ngũ công nghệ Việt dành cho ngành xây dựng Việt Nam.</p>
+      </div>
+      <div class="vn-card reveal reveal-delay-2">
+        <span class="vn-icon">🤝</span>
+        <h3>Hiểu đúng nghiệp vụ</h3>
+        <p>Bám sát quy trình thực tế của chủ đầu tư, tư vấn, nhà thầu và đơn vị vận hành.</p>
+      </div>
+      <div class="vn-card reveal reveal-delay-3">
+        <span class="vn-icon">🔗</span>
+        <h3>Linh hoạt &amp; đồng bộ</h3>
+        <p>Kết nối dữ liệu xuyên suốt từ thiết kế đến vận hành trên một nền tảng thống nhất.</p>
+      </div>
+      <div class="vn-card reveal">
+        <span class="vn-icon">📈</span>
+        <h3>Sẵn sàng mở rộng</h3>
+        <p>Từng giải pháp chuyên biệt nhưng cùng nằm trong một hệ sinh thái thống nhất.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFECYCLE / ECOSYSTEM TIMELINE -->
+<section class="lifecycle" id="ecosystem">
+  <div class="sec-inner">
+    <div class="lifecycle-title reveal">
+      <h2 class="sec-title">Hệ sinh thái VCC theo vòng đời dự án xây dựng</h2>
+    </div>
+
+    <!-- Step labels -->
+    <div class="lc-steps reveal">
+      <div class="lc-step">
+        <div class="lc-step-box">
+          <div class="lc-step-num">1</div>
+          Đầu thầu &amp; bóc tách khối lượng
+        </div>
+      </div>
+      <div class="lc-arrow"></div>
+      <div class="lc-step">
+        <div class="lc-step-box">
+          <div class="lc-step-num">2</div>
+          Thiết kế
+        </div>
+      </div>
+      <div class="lc-arrow"></div>
+      <div class="lc-step">
+        <div class="lc-step-box">
+          <div class="lc-step-num">3</div>
+          Thi công
+        </div>
+      </div>
+      <div class="lc-arrow"></div>
+      <div class="lc-step">
+        <div class="lc-step-box">
+          <div class="lc-step-num">4</div>
+          Thiết kế nội thất &amp; ngoại thất
+        </div>
+      </div>
+      <div class="lc-arrow"></div>
+      <div class="lc-step">
+        <div class="lc-step-box">
+          <div class="lc-step-num">5</div>
+          Vận hành
+        </div>
+      </div>
+    </div>
+
+    <!-- VinaCDE backbone -->
+    <div class="cde-bar reveal">
+      <span class="cde-bar-icon">🔗</span>
+      <div>
+        <div class="cde-bar-text"><span>VinaCDE</span> – Nền tảng CDE trung tâm: quản lý tài liệu, version, phân quyền, phối hợp và quy trình phê duyệt</div>
+      </div>
+    </div>
+
+    <!-- Products per column -->
+    <div class="lc-products reveal">
+      <!-- Col 1: Đầu thầu -->
+      <div class="lc-col">
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#f57c00"></div>VinaQ</div>
+          <div class="lc-prod-desc">Bóc tách bê tông và cốp pha nhanh chóng, chính xác.</div>
+        </div>
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#1e88e5"></div>VinaBIM</div>
+          <div class="lc-prod-desc">Mở file Revit, edit đơn giản, xuất IFC, check xung đột.</div>
+        </div>
+      </div>
+      <!-- Col 2: Thiết kế -->
+      <div class="lc-col">
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#1e88e5"></div>VinaCAD</div>
+          <div class="lc-prod-desc">Thiết kế 2D chủ yếu cho ngành xây dựng.</div>
+        </div>
+      </div>
+      <!-- Col 3: Thi công -->
+      <div class="lc-col">
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#1e88e5"></div>VinaBuild</div>
+          <div class="lc-prod-desc">Quản lý thi công toàn diện trên công trường.</div>
+        </div>
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#16a34a"></div>VinaF</div>
+          <div class="lc-prod-desc">Quản lý tài chính dự án, hợp đồng, thanh toán.</div>
+        </div>
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#7c3aed"></div>TakaCAD</div>
+          <div class="lc-prod-desc">Thiết kế chi tiết thép, shopdrawing nhanh chính xác.</div>
+        </div>
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#f57c00"></div>Inspection Cloud</div>
+          <div class="lc-prod-desc">Quản lý nghiệm thu, dùng point cloud để check kích thước và diện tích.</div>
+        </div>
+      </div>
+      <!-- Col 4: Nội thất -->
+      <div class="lc-col">
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#ec4899"></div>VinaDesign</div>
+          <div class="lc-prod-desc">Thiết kế bếp, bàn ghế, nội thất và ngoại thất chuyên nghiệp.</div>
+        </div>
+      </div>
+      <!-- Col 5: Vận hành -->
+      <div class="lc-col">
+        <div class="lc-prod-card">
+          <div class="lc-prod-name"><div class="dot" style="background:#16a34a"></div>VinaS</div>
+          <div class="lc-prod-desc">Quản lý tài sản, bảo trì, smart building sau bàn giao.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:28px" class="reveal">
+      <div class="lc-caption">
+        <span>🏗️</span> VCC = Vina Construction Cloud
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SẢN PHẨM TRỌNG TÂM -->
+<section class="products-section" id="solutions">
+  <div class="sec-inner">
+    <h2 class="sec-title reveal">Các giải pháp trọng tâm trong hệ sinh thái VCC</h2>
+    <div class="prod-grid" style="margin-top:32px">
+
+      <div class="prod-card cde reveal reveal-delay-1">
+        <div class="prod-badge cde-b">Nền tảng</div>
+        <div class="prod-card-icon cde-i">🔗</div>
+        <div class="prod-name">VinaCDE</div>
+        <div class="prod-desc">Nền tảng dữ liệu &amp; phối hợp trung tâm. Quản lý tài liệu, version, phân quyền, phối hợp và quy trình phê duyệt.</div>
+      </div>
+
+      <div class="prod-card tender reveal reveal-delay-2">
+        <div class="prod-badge tender-b">Đấu thầu</div>
+        <div class="prod-card-icon tender-i">📐</div>
+        <div class="prod-name">VinaQ</div>
+        <div class="prod-desc">Bóc tách bê tông, cốp pha nhanh chóng, chính xác. Hỗ trợ lập dự toán và hồ sơ thầu.</div>
+      </div>
+
+      <div class="prod-card design reveal reveal-delay-3">
+        <div class="prod-badge design-b">Thiết kế</div>
+        <div class="prod-card-icon design-i">✏️</div>
+        <div class="prod-name">VinaCAD</div>
+        <div class="prod-desc">Thiết kế 2D linh hoạt, tương thích chuẩn ngành xây dựng Việt Nam.</div>
+      </div>
+
+      <div class="prod-card design reveal">
+        <div class="prod-badge design-b">Thiết kế</div>
+        <div class="prod-card-icon design-i">🏗️</div>
+        <div class="prod-name">VinaBIM</div>
+        <div class="prod-desc">Mở file Revit, edit đơn giản, xuất IFC và check xung đột mô hình BIM.</div>
+      </div>
+
+      <div class="prod-card construct reveal">
+        <div class="prod-badge construct-b">Thi công</div>
+        <div class="prod-card-icon construct-i">🔨</div>
+        <div class="prod-name">VinaBuild</div>
+        <div class="prod-desc">Quản lý tiến độ, nhật ký, chất lượng, nhân lực và tài liệu tại công trường.</div>
+      </div>
+
+      <div class="prod-card construct reveal reveal-delay-1">
+        <div class="prod-badge construct-b">Thi công</div>
+        <div class="prod-card-icon construct-i">💰</div>
+        <div class="prod-name">VinaF</div>
+        <div class="prod-desc">Quản lý ngân sách, hợp đồng, thanh toán, công nợ dự án xuyên suốt.</div>
+      </div>
+
+      <div class="prod-card construct reveal reveal-delay-2">
+        <div class="prod-badge construct-b">Thi công</div>
+        <div class="prod-card-icon construct-i">⚙️</div>
+        <div class="prod-name">TakaCAD</div>
+        <div class="prod-desc">Triển khai bản vẽ chi tiết thép nhanh chóng, chính xác theo tiêu chuẩn.</div>
+      </div>
+
+      <div class="prod-card construct reveal reveal-delay-3">
+        <div class="prod-badge construct-b">Thi công</div>
+        <div class="prod-card-icon construct-i">🔍</div>
+        <div class="prod-name">Inspection Cloud</div>
+        <div class="prod-desc">Quản lý nghiệm thu với point cloud để kiểm tra kích thước, diện tích.</div>
+      </div>
+
+      <div class="prod-card design reveal">
+        <div class="prod-badge design-b">Thiết kế</div>
+        <div class="prod-card-icon design-i">🛋️</div>
+        <div class="prod-name">VinaDesign</div>
+        <div class="prod-desc">Thiết kế bếp, bàn ghế, nội thất và ngoại thất chuyên nghiệp.</div>
+      </div>
+
+      <div class="prod-card ops reveal">
+        <div class="prod-badge ops-b">Vận hành</div>
+        <div class="prod-card-icon ops-i">🏢</div>
+        <div class="prod-name">VinaS</div>
+        <div class="prod-desc">Quản lý tài sản, bảo trì, IoT và smart building sau bàn giao công trình.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TẠI SAO CHỌN VCC -->
+<section class="why-section" id="benefits">
+  <div class="sec-inner">
+    <h2 class="sec-title text-center reveal">Vì sao doanh nghiệp xây dựng nên chọn VCC?</h2>
+    <div class="why-grid" style="margin-top:32px">
+      <div class="why-card c1 reveal reveal-delay-1">
+        <span class="why-icon">🔗</span>
+        <h3>Một hệ sinh thái thống nhất</h3>
+        <p>Giảm rời rạc dữ liệu giữa các phòng ban và các giai đoạn dự án xây dựng.</p>
+      </div>
+      <div class="why-card c2 reveal reveal-delay-2">
+        <span class="why-icon">🛡️</span>
+        <h3>Kiểm soát tốt hơn</h3>
+        <p>Quản lý rõ tài liệu, tiến độ, tài chính, nghiệm thu và vận hành trên một nền tảng.</p>
+      </div>
+      <div class="why-card c3 reveal reveal-delay-3">
+        <span class="why-icon">📈</span>
+        <h3>Tăng hiệu quả thực thi</h3>
+        <p>Mỗi giải pháp phục vụ một bài toán chuyên sâu nhưng vẫn đồng bộ dữ liệu liền mạch.</p>
+      </div>
+      <div class="why-card c4 reveal">
+        <span class="why-icon">🤖</span>
+        <h3>Nền tảng cho tương lai số</h3>
+        <p>Sẵn sàng cho dashboard, AI, dữ liệu vận hành và mở rộng hệ sinh thái về sau.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="cta-inner">
+    <div class="cta-text reveal">
+      <h2>Từ dữ liệu đến công trường. Từ công trình đến vận hành.<br>VCC đồng hành cùng ngành xây dựng Việt Nam.</h2>
+      <p>Hãy bắt đầu hành trình chuyển đổi số với một hệ sinh thái được phát triển cho doanh nghiệp Việt.</p>
+    </div>
+    <div class="cta-right reveal">
+      <div class="cta-badge">
+        <span>🇻🇳</span>
+        <span>TỰ HÀO VIỆT NAM MAKE IN VIETNAM</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="#" class="btn-cta1">Đăng ký demo →</a>
+        <a href="tel:0377359728" class="btn-cta2">Liên hệ tư vấn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-vcc">VCC</div>
+      <span class="footer-logo-sub">Vina Construction Cloud</span>
+      <p>Hệ sinh thái chuyển đổi số ngành xây dựng – Tự hào Việt Nam 🇻🇳<br>Phát triển bởi TGL Solutions, đồng hành cùng doanh nghiệp xây dựng Việt Nam trên hành trình chuyển đổi số.</p>
+      <div class="footer-socials">
+        <a class="soc" href="#">f</a>
+        <a class="soc" href="#">in</a>
+        <a class="soc" href="#">▶</a>
+        <a class="soc" href="#">✉</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>TGL Solutions</h4>
+      <p>Đơn vị phát triển hệ sinh thái VCC đồng hành cùng doanh nghiệp xây dựng Việt Nam trên hành trình chuyển đổi số.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <a href="https://vcc.tgl-cloud.com">🌐 www.vcc.tgl-cloud.com</a>
+      <a href="tel:0377359728">📞 0377 359 728</a>
+      <a href="mailto:contact@tgl-sol.com">✉️ contact@tgl-sol.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 TGL Solutions – Vina Construction Cloud. All rights reserved.</span>
+    <span>🇻🇳 Make in Vietnam – Công nghệ Việt cho ngành xây dựng Việt</span>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('up'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+revealEls.forEach(el => obs.observe(el));
+
+// Smooth scroll nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// Header shadow on scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('header').style.boxShadow =
+    window.scrollY > 8 ? '0 4px 20px rgba(0,0,0,.1)' : '0 2px 8px rgba(0,0,0,.06)';
+});
+
+// Animated dash offset for SVG lines
+const lines = document.querySelectorAll('line[stroke-dasharray]');
+let ofs = 0;
+(function tick() {
+  ofs -= 0.4;
+  lines.forEach(l => l.setAttribute('stroke-dashoffset', ofs));
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
